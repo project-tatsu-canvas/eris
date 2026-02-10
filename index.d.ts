@@ -193,6 +193,10 @@ declare namespace Eris {
   interface MediaGallery {
     type: Constants["ComponentTypes"]["MEDIA_GALLERY"];
     id?: number;
+    items: MediaGalleryItem[];
+  }
+
+  interface MediaGalleryItem {
     media: UnfurledMediaItem;
     description?: string | null;
     spoiler?: boolean;
