@@ -173,26 +173,28 @@ declare namespace Eris {
   type SelectMenuTypes = SelectMenuNonResolvedTypes | SelectMenuResolvedTypes;
 
   // Components V2
-  type ComponentV2Components = ActionRow | Container | MediaGallery | TextDisplay | object;
-  type ContainerChildComponents = ActionRow | MediaGallery | TextDisplay | object;
+  type AnyComponentV2 = ActionRow | Container | MediaGallery | TextDisplay | ComponentV2;
+  type ContainerChildComponents = ActionRow | MediaGallery | TextDisplay | ComponentV2;
 
-  interface Container {
+  interface ComponentV2 {
     id?: number;
+    type: number;
+  }
+  
+  interface Container extends ComponentV2 {
     type: Constants["ComponentTypes"]["CONTAINER"];
     components: ContainerChildComponents[];
     accentColor?: number | null;
     spoiler?: boolean;
   }
 
-  interface TextDisplay {
-    id?: number;
+  interface TextDisplay extends ComponentV2 {
     type: Constants["ComponentTypes"]["TEXT_DISPLAY"];
     content: string;
   }
 
-  interface MediaGallery {
+  interface MediaGallery extends ComponentV2 {
     type: Constants["ComponentTypes"]["MEDIA_GALLERY"];
-    id?: number;
     items: MediaGalleryItem[];
   }
 
@@ -1550,7 +1552,7 @@ declare namespace Eris {
   }
 
   // Message
-  interface ActionRow {
+  interface ActionRow extends ComponentV2 {
     components: ActionRowComponents[];
     type: Constants["ComponentTypes"]["ACTION_ROW"];
   }
@@ -3181,7 +3183,7 @@ declare namespace Eris {
     /** @deprecated */
     cleanContent: string;
     command?: Command;
-    components?: ComponentV2Components[];
+    components?: ComponentV2[];
     content: string;
     createdAt: number;
     editedTimestamp?: number;
