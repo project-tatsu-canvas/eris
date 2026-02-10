@@ -172,6 +172,36 @@ declare namespace Eris {
   type SelectMenuResolvedTypes = Constants["ComponentTypes"][keyof Pick<Constants["ComponentTypes"], "USER_SELECT" | "ROLE_SELECT" | "MENTIONABLE_SELECT" | "CHANNEL_SELECT">];
   type SelectMenuTypes = SelectMenuNonResolvedTypes | SelectMenuResolvedTypes;
 
+  // Components V2
+  type ComponentV2Components = ActionRow | Container | MediaGallery | TextDisplay | object;
+  type ContainerChildComponents = ActionRow | MediaGallery | TextDisplay | object;
+
+  interface Container {
+    id?: number;
+    type: Constants["ComponentTypes"]["CONTAINER"];
+    components: ContainerChildComponents[];
+    accentColor?: number | null;
+    spoiler?: boolean;
+  }
+
+  interface TextDisplay {
+    id?: number;
+    type: Constants["ComponentTypes"]["TEXT_DISPLAY"];
+    content: string;
+  }
+
+  interface MediaGallery {
+    type: Constants["ComponentTypes"]["MEDIA_GALLERY"];
+    id?: number;
+    media: UnfurledMediaItem;
+    description?: string | null;
+    spoiler?: boolean;
+  }
+
+  interface UnfurledMediaItem {
+    url: string;
+  }
+
   // Permission
   type PermissionType = Constants["PermissionOverwriteTypes"][keyof Constants["PermissionOverwriteTypes"]];
 
@@ -2273,8 +2303,9 @@ declare namespace Eris {
     editChannelPosition(channelID: string, position: number, options?: EditChannelPositionOptions): Promise<void>;
     editChannelPositions(guildID: string, channelPositions: ChannelPosition[]): Promise<void>;
     editCommand<T extends ApplicationCommandTypes>(commandID: string, command: ApplicationCommandEditOptions<false, T>): Promise<ApplicationCommand<false, T>>;
-    editEmoji(emojiID: string, options: EditApplicationEmojiOptions): Promise<Emoji>;
     editCommandPermissions(guildID: string, commandID: string, permissions: ApplicationCommandPermissions[], reason?: string): Promise<GuildApplicationCommandPermissions>;
+    editEmoji(emojiID: string, options: EditApplicationEmojiOptions): Promise<Emoji>;
+
     editGuild(guildID: string, options: GuildOptions, reason?: string): Promise<Guild>;
     editGuildCommand<T extends ApplicationCommandTypes>(guildID: string, commandID: string, command: ApplicationCommandEditOptions<true, T>): Promise<ApplicationCommand<true, T>>;
     editGuildDiscovery(guildID: string, options?: DiscoveryOptions): Promise<DiscoveryMetadata>;
@@ -2339,8 +2370,9 @@ declare namespace Eris {
     getDiscoveryCategories(): Promise<DiscoveryCategory[]>;
     getDMChannel(userID: string): Promise<DMChannel>;
     getEmoji(emojiID: string): Promise<Emoji>;
-    getEmojis(): Promise<ApplicationEmojis>;
     getEmojiGuild(emojiID: string): Promise<Guild>;
+    getEmojis(): Promise<ApplicationEmojis>;
+
     getGateway(): Promise<{ url: string }>;
     getGuildAuditLog(guildID: string, options?: GetGuildAuditLogOptions): Promise<GuildAuditLog>;
     /** @deprecated */
@@ -3145,7 +3177,7 @@ declare namespace Eris {
     /** @deprecated */
     cleanContent: string;
     command?: Command;
-    components?: ActionRow[];
+    components?: ComponentV2Components[];
     content: string;
     createdAt: number;
     editedTimestamp?: number;

@@ -182,6 +182,9 @@ export default interface Constants {
     ROLE_SELECT:        6;
     MENTIONABLE_SELECT: 7;
     CHANNEL_SELECT:     8;
+    TEXT_DISPLAY:       10;
+    MEDIA_GALLERY:      12;
+    CONTAINER:          17;
   };
   ForumLayoutTypes: {
     NOT_SET:      0;
